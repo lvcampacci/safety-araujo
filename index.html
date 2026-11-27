@@ -1,0 +1,2383 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Segurança do Trabalho | Saúde, Engenharia e Gestão de Riscos</title>
+<meta name="description" content="Soluções completas em Medicina Ocupacional e Segurança do Trabalho. Gestão de riscos, documentos técnicos, treinamentos e eSocial SST.">
+<meta name="theme-color" content="#101310">
+<meta name="robots" content="index, follow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #528c3e;
+    --green-light: #82bd66;
+    --green-dark: #315b27;
+    --black: #101310;
+    --black-2: #151a16;
+    --surface: #1c221d;
+    --white: #f4f5f1;
+    --muted: #a4aaa2;
+    --line: rgba(255,255,255,.11);
+    --font: 'DM Sans', sans-serif;
+    --heading: 'Manrope', sans-serif;
+    --container: 1240px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: var(--font);
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+::selection {
+    background: var(--green);
+    color: white;
+}
+
+.container {
+    width: min(var(--container), calc(100% - 80px));
+    margin: 0 auto;
+}
+
+.section {
+    padding: 125px 0;
+    position: relative;
+}
+
+.section-tag {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--green-light);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.section-tag::before {
+    content: "";
+    height: 1px;
+    width: 28px;
+    background: var(--green-light);
+}
+
+.section-title {
+    font-family: var(--heading);
+    font-size: clamp(36px, 4.4vw, 65px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    font-weight: 700;
+}
+
+.section-title span {
+    color: var(--green-light);
+}
+
+.section-description {
+    color: var(--muted);
+    line-height: 1.85;
+    font-size: 15px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-height: 55px;
+    padding: 0 25px;
+    border: 1px solid transparent;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    transition: .35s ease;
+    cursor: pointer;
+}
+
+.btn-primary {
+    color: white;
+    background: var(--green);
+}
+
+.btn-primary:hover {
+    background: var(--green-light);
+    color: var(--black);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(82,140,62,.25);
+}
+
+.btn-outline {
+    border-color: rgba(255,255,255,.35);
+    color: white;
+}
+
+.btn-outline:hover {
+    background: white;
+    border-color: white;
+    color: var(--black);
+    transform: translateY(-3px);
+}
+
+.btn-arrow {
+    font-size: 18px;
+    transition: transform .3s;
+}
+
+.btn:hover .btn-arrow {
+    transform: translateX(5px);
+}
+
+/* HEADER */
+
+.header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1000;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    transition: .35s;
+    border-bottom: 1px solid transparent;
+}
+
+.header.scrolled {
+    background: rgba(13,17,14,.94);
+    backdrop-filter: blur(18px);
+    border-color: var(--line);
+    height: 74px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 190px;
+}
+
+.logo-symbol {
+    width: 39px;
+    height: 39px;
+    border: 1px solid var(--green-light);
+    display: grid;
+    place-items: center;
+    color: var(--green-light);
+    font-family: var(--heading);
+    font-weight: 800;
+    font-size: 19px;
+    transform: rotate(-45deg);
+}
+
+.logo-symbol span {
+    transform: rotate(45deg);
+}
+
+.logo-text {
+    font-family: var(--heading);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    line-height: 1.25;
+}
+
+.logo-text small {
+    display: block;
+    color: var(--green-light);
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 4px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 31px;
+}
+
+.nav-links a {
+    color: rgba(255,255,255,.8);
+    font-size: 11px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--green-light);
+}
+
+.header-cta {
+    min-height: 43px;
+    padding: 0 18px;
+    font-size: 9px;
+}
+
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100svh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #151b16;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(9,13,10,.96) 0%, rgba(9,13,10,.78) 42%, rgba(9,13,10,.16) 100%),
+        linear-gradient(0deg, rgba(9,13,10,.8), transparent 45%),
+        url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=2200&q=90') center 45%/cover;
+    transform: scale(1.05);
+    animation: heroZoom 14s ease-out forwards;
+}
+
+@keyframes heroZoom {
+    to { transform: scale(1); }
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 9%;
+    width: 1px;
+    height: 100%;
+    background: rgba(255,255,255,.08);
+}
+
+.hero-grid {
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+    background-image:
+        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+    background-size: 90px 90px;
+    mask-image: linear-gradient(90deg, black, transparent 70%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 100px;
+    max-width: 850px;
+}
+
+.hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    color: var(--green-light);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: fadeUp .8s .2s both;
+}
+
+.hero-kicker i {
+    width: 32px;
+    height: 1px;
+    background: var(--green-light);
+}
+
+.hero h1 {
+    font-family: var(--heading);
+    font-size: clamp(49px, 7.5vw, 100px);
+    font-weight: 800;
+    letter-spacing: -6px;
+    line-height: .99;
+    max-width: 900px;
+    animation: fadeUp .9s .35s both;
+}
+
+.hero h1 span {
+    color: var(--green-light);
+    display: block;
+}
+
+.hero-description {
+    margin-top: 32px;
+    max-width: 460px;
+    color: rgba(255,255,255,.75);
+    line-height: 1.8;
+    font-size: 16px;
+    animation: fadeUp .9s .5s both;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 36px;
+    animation: fadeUp .9s .65s both;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hero-location {
+    font-size: 9px;
+    color: rgba(255,255,255,.55);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.scroll-indicator {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: rgba(255,255,255,.7);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.scroll-indicator span {
+    display: block;
+    height: 40px;
+    width: 1px;
+    background: var(--green-light);
+    animation: scrollLine 1.8s infinite;
+}
+
+@keyframes scrollLine {
+    0%,100% { transform: scaleY(.4); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* INTRO */
+
+.intro {
+    background: var(--black);
+    overflow: hidden;
+}
+
+.intro-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+}
+
+.intro-visual {
+    position: relative;
+    min-height: 570px;
+}
+
+.intro-photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 83%;
+    height: 490px;
+    object-fit: cover;
+    filter: saturate(.75);
+}
+
+.intro-photo-secondary {
+    position: absolute;
+    width: 48%;
+    height: 245px;
+    object-fit: cover;
+    right: 0;
+    bottom: 0;
+    border: 8px solid var(--black);
+}
+
+.intro-index {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    background: var(--green);
+    padding: 19px 24px;
+    font-family: var(--heading);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.intro-copy {
+    padding: 35px 0;
+}
+
+.intro-copy .section-title {
+    font-size: clamp(37px, 4.1vw, 58px);
+}
+
+.intro-copy .section-description {
+    margin-top: 25px;
+    max-width: 470px;
+}
+
+.intro-features {
+    margin-top: 38px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 23px 20px;
+}
+
+.feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.feature-mark {
+    flex: 0 0 20px;
+    height: 20px;
+    border: 1px solid var(--green);
+    display: grid;
+    place-items: center;
+    color: var(--green-light);
+    font-size: 11px;
+}
+
+/* MARQUEE */
+
+.marquee {
+    background: var(--green);
+    overflow: hidden;
+    padding: 22px 0;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 32s linear infinite;
+}
+
+.marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 0 35px;
+    font-family: var(--heading);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.marquee-item span {
+    color: rgba(255,255,255,.5);
+    font-size: 20px;
+}
+
+@keyframes marquee {
+    to { transform: translateX(-50%); }
+}
+
+/* SERVICES */
+
+.services {
+    background: #151a16;
+    overflow: hidden;
+}
+
+.services-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 58px;
+}
+
+.services-heading .section-title {
+    max-width: 650px;
+}
+
+.services-heading .section-description {
+    max-width: 310px;
+    padding-bottom: 8px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.service-card {
+    min-height: 380px;
+    position: relative;
+    overflow: hidden;
+    background: #222a23;
+    isolation: isolate;
+}
+
+.service-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s cubic-bezier(.2,.7,.2,1);
+    filter: saturate(.7);
+    z-index: -2;
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, rgba(8,12,9,.97) 0%, rgba(8,12,9,.3) 65%, rgba(8,12,9,.08) 100%);
+}
+
+.service-card:hover img {
+    transform: scale(1.09);
+}
+
+.service-card-content {
+    position: absolute;
+    inset: auto 27px 27px;
+    transition: transform .4s;
+}
+
+.service-card:hover .service-card-content {
+    transform: translateY(-7px);
+}
+
+.service-number {
+    color: var(--green-light);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    font-family: var(--heading);
+    font-size: 24px;
+    letter-spacing: -.7px;
+    margin-bottom: 11px;
+}
+
+.service-card p {
+    font-size: 12px;
+    color: rgba(255,255,255,.7);
+    line-height: 1.7;
+    max-width: 310px;
+}
+
+.service-arrow {
+    position: absolute;
+    right: 27px;
+    top: 27px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255,255,255,.45);
+    display: grid;
+    place-items: center;
+    transition: .3s;
+}
+
+.service-card:hover .service-arrow {
+    background: var(--green);
+    border-color: var(--green);
+    transform: rotate(45deg);
+}
+
+/* TECHNOLOGY */
+
+.technology {
+    background: var(--black);
+    overflow: hidden;
+}
+
+.tech-layout {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 90px;
+    align-items: center;
+}
+
+.tech-copy .section-description {
+    margin: 27px 0 35px;
+    max-width: 450px;
+}
+
+.tech-points {
+    display: grid;
+    gap: 20px;
+}
+
+.tech-point {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+}
+
+.tech-point-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(130,189,102,.4);
+    color: var(--green-light);
+    font-size: 16px;
+}
+
+.tech-point strong {
+    font-size: 12px;
+    display: block;
+}
+
+.tech-point small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.dashboard {
+    background: linear-gradient(140deg,#1e2920,#121713);
+    border: 1px solid rgba(130,189,102,.2);
+    padding: 28px;
+    position: relative;
+    box-shadow: 0 30px 100px rgba(0,0,0,.3);
+}
+
+.dashboard::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid rgba(130,189,102,.12);
+    transform: translate(13px,13px);
+    pointer-events: none;
+}
+
+.dashboard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 23px;
+    border-bottom: 1px solid var(--line);
+}
+
+.dashboard-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.dashboard-status {
+    color: var(--green-light);
+    font-size: 9px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dashboard-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green-light);
+    box-shadow: 0 0 12px var(--green-light);
+}
+
+.dashboard-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    margin-top: 20px;
+}
+
+.dash-card {
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.07);
+    padding: 18px;
+    min-height: 120px;
+}
+
+.dash-card.wide {
+    grid-column: span 2;
+}
+
+.dash-card small {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.dash-card strong {
+    display: block;
+    font-family: var(--heading);
+    font-size: 20px;
+    margin: 12px 0 5px;
+}
+
+.dash-card p {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.dash-line {
+    height: 4px;
+    background: rgba(255,255,255,.08);
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.dash-line span {
+    display: block;
+    height: 100%;
+    background: var(--green-light);
+    animation: lineLoad 2s ease both;
+}
+
+@keyframes lineLoad {
+    from { width: 0; }
+}
+
+.dash-chart {
+    height: 72px;
+    display: flex;
+    align-items: end;
+    gap: 7px;
+    margin-top: 15px;
+}
+
+.dash-chart span {
+    flex: 1;
+    background: linear-gradient(0deg,var(--green-dark),var(--green-light));
+    opacity: .8;
+    animation: chartUp 1.2s ease both;
+    transform-origin: bottom;
+}
+
+@keyframes chartUp {
+    from { transform: scaleY(.1); }
+}
+
+.dashboard-note {
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.5;
+    margin-top: 17px;
+}
+
+/* HUMAN */
+
+.human {
+    background: #171d18;
+    overflow: hidden;
+}
+
+.human-layout {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 85px;
+    align-items: center;
+}
+
+.human-images {
+    display: grid;
+    grid-template-columns: 1fr .72fr;
+    gap: 13px;
+    align-items: end;
+}
+
+.human-images img {
+    width: 100%;
+    object-fit: cover;
+    filter: saturate(.72);
+}
+
+.human-images img:first-child {
+    height: 490px;
+}
+
+.human-images img:last-child {
+    height: 340px;
+}
+
+.human-copy .section-description {
+    margin-top: 25px;
+    max-width: 420px;
+}
+
+.human-highlight {
+    border-left: 2px solid var(--green);
+    padding: 14px 0 14px 20px;
+    margin-top: 34px;
+    color: var(--green-light);
+    font-family: var(--heading);
+    font-size: 17px;
+    line-height: 1.5;
+    font-weight: 700;
+}
+
+/* SEGMENTS */
+
+.segments {
+    background: var(--black);
+}
+
+.segments-heading {
+    max-width: 700px;
+    margin-bottom: 55px;
+}
+
+.segments-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    grid-auto-rows: 220px;
+    gap: 13px;
+}
+
+.segment-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.segment-card:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.segment-card:nth-child(4) {
+    grid-column: span 2;
+}
+
+.segment-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: saturate(.65);
+    transition: .7s;
+}
+
+.segment-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg,rgba(8,12,9,.88),transparent 75%);
+}
+
+.segment-card:hover img {
+    transform: scale(1.08);
+}
+
+.segment-card h3 {
+    position: absolute;
+    bottom: 23px;
+    left: 24px;
+    font-family: var(--heading);
+    font-size: 17px;
+    letter-spacing: -.3px;
+}
+
+/* GALLERY */
+
+.gallery {
+    background: #151a16;
+    overflow: hidden;
+}
+
+.gallery-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.gallery-heading .section-title {
+    max-width: 600px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .8fr 1fr;
+    grid-template-rows: 250px 220px;
+    gap: 13px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    position: relative;
+}
+
+.gallery-item:nth-child(1) {
+    grid-row: span 2;
+}
+
+.gallery-item:nth-child(4) {
+    grid-column: span 2;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(.7);
+    transition: .8s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.07);
+}
+
+/* CTA */
+
+.final-cta {
+    padding: 110px 0;
+    position: relative;
+    overflow: hidden;
+    background: #182019;
+}
+
+.final-cta-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg,rgba(12,17,13,.97),rgba(12,17,13,.73)),
+        url('https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+
+.final-cta .container {
+    position: relative;
+    z-index: 1;
+}
+
+.cta-content {
+    max-width: 760px;
+}
+
+.cta-content .section-title {
+    font-size: clamp(42px,6vw,78px);
+}
+
+.cta-content p {
+    margin: 24px 0 32px;
+    color: rgba(255,255,255,.75);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #0b0e0c;
+    padding: 75px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 60px;
+}
+
+.footer-about p {
+    max-width: 280px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 23px;
+}
+
+.footer-column h4 {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 23px;
+    color: var(--green-light);
+}
+
+.footer-column a,
+.footer-column p {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 15px;
+    line-height: 1.7;
+    transition: .3s;
+    overflow-wrap: anywhere;
+}
+
+.footer-column a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--line);
+    padding-top: 23px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: #777e77;
+    font-size: 10px;
+}
+
+.footer-bottom a {
+    color: var(--muted);
+}
+
+/* WHATSAPP */
+
+.whatsapp-float {
+    position: fixed;
+    right: 26px;
+    bottom: 25px;
+    z-index: 900;
+    width: 57px;
+    height: 57px;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.35);
+    transition: .3s;
+}
+
+.whatsapp-float:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+
+.whatsapp-float svg {
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+}
+
+/* PROGRESS */
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0;
+    background: var(--green-light);
+    z-index: 1200;
+}
+
+/* REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 { transition-delay: .12s; }
+.delay-2 { transition-delay: .22s; }
+.delay-3 { transition-delay: .32s; }
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+    .nav-links { gap: 18px; }
+    .nav-links a { font-size: 10px; }
+    .header-cta { display: none; }
+    .intro-layout,.tech-layout,.human-layout { gap: 45px; }
+    .footer-grid { gap: 30px; }
+}
+
+@media(max-width:800px) {
+    .container { width: min(100% - 42px, var(--container)); }
+    .section { padding: 85px 0; }
+
+    .header { height: 72px; }
+    .header.scrolled { height: 68px; }
+
+    .menu-toggle { display: block; }
+
+    .nav-links {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: rgba(12,16,13,.98);
+        backdrop-filter: blur(20px);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 90px 40px;
+        gap: 27px;
+        transform: translateX(100%);
+        transition: transform .4s ease;
+    }
+
+    .nav-links.active {
+        transform: translateX(0);
+    }
+
+    .nav-links a {
+        font-family: var(--heading);
+        font-size: 23px;
+        font-weight: 700;
+    }
+
+    .hero {
+        min-height: 790px;
+        min-height: 100svh;
+    }
+
+    .hero-image {
+        background-position: 62% center;
+        background-image:
+            linear-gradient(90deg,rgba(9,13,10,.93),rgba(9,13,10,.5)),
+            linear-gradient(0deg,rgba(9,13,10,.7),transparent 70%),
+            url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85');
+    }
+
+    .hero h1 {
+        font-size: clamp(47px,10vw,75px);
+        letter-spacing: -3px;
+    }
+
+    .hero-description { font-size: 14px; }
+    .hero-bottom { bottom: 24px; }
+    .hero-location { font-size: 8px; }
+
+    .intro-layout,.tech-layout,.human-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .intro-visual { min-height: 450px; }
+    .intro-photo { height: 390px; }
+    .intro-photo-secondary { height: 200px; }
+    .intro-copy { padding: 0; }
+
+    .services-heading,.gallery-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .service-card { min-height: 350px; }
+
+    .human-images { max-width: 650px; }
+    .human-images img:first-child { height: 420px; }
+    .human-images img:last-child { height: 290px; }
+
+    .segments-grid {
+        grid-template-columns: repeat(2,1fr);
+        grid-auto-rows: 210px;
+    }
+
+    .segment-card:first-child {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    .segment-card:nth-child(4) { grid-column: span 2; }
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 250px 200px 200px;
+    }
+
+    .gallery-item:nth-child(1) { grid-row: span 1; }
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 25px;
+    }
+}
+
+@media(max-width:520px) {
+    .container { width: calc(100% - 36px); }
+    .section { padding: 72px 0; }
+
+    .logo { min-width: 0; }
+    .logo-symbol { width: 34px; height: 34px; }
+    .logo-text { font-size: 11px; }
+
+    .hero-content { padding-top: 75px; }
+    .hero h1 { font-size: clamp(43px,12vw,62px); }
+    .hero-kicker { font-size: 8px; letter-spacing: 2px; }
+    .hero-description { max-width: 320px; }
+    .hero-actions { flex-direction: column; align-items: stretch; max-width: 300px; }
+    .hero-actions .btn { width: 100%; }
+    .hero-location { max-width: 150px; line-height: 1.6; }
+
+    .section-title {
+        font-size: 39px;
+        letter-spacing: -2px;
+    }
+
+    .intro-visual { min-height: 360px; }
+    .intro-photo { height: 310px; width: 88%; }
+    .intro-photo-secondary { height: 160px; width: 48%; }
+    .intro-index { padding: 13px; font-size: 9px; }
+
+    .intro-features { grid-template-columns: 1fr; gap: 16px; }
+
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card { min-height: 365px; }
+
+    .dashboard { padding: 17px; }
+    .dashboard-body { gap: 8px; }
+    .dash-card { padding: 13px; }
+    .dash-card strong { font-size: 17px; }
+
+    .human-images { gap: 8px; }
+    .human-images img:first-child { height: 330px; }
+    .human-images img:last-child { height: 230px; }
+
+    .segments-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 160px;
+        gap: 9px;
+    }
+
+    .segment-card h3 { left: 13px; bottom: 14px; font-size: 13px; }
+    .segment-card:nth-child(4) { grid-column: span 2; }
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 170px 140px 170px;
+        gap: 8px;
+    }
+
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+
+    .final-cta { padding: 85px 0; }
+    .cta-content .section-title { font-size: 47px; }
+
+    .footer { padding-top: 60px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 35px 18px; }
+    .footer-about { grid-column: span 2; }
+    .footer-bottom { flex-direction: column; line-height: 1.7; }
+
+    .whatsapp-float {
+        right: 16px;
+        bottom: 16px;
+        width: 52px;
+        height: 52px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- =====================================================
+     CONFIGURAÇÕES DA EMPRESA
+     EDITE OS DADOS NESTE BLOCO JAVASCRIPT NO FINAL
+====================================================== -->
+
+<header class="header" id="header">
+    <div class="container nav">
+
+        <a href="#inicio" class="logo" aria-label="Página inicial">
+            <!-- SUBSTITUA O SÍMBOLO ABAIXO PELA SUA LOGOMARCA -->
+            <div class="logo-symbol"><span>S</span></div>
+
+            <div class="logo-text">
+                SUA MARCA
+                <small>SAÚDE & SEGURANÇA</small>
+            </div>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menu principal">
+            <a href="#inicio">Início</a>
+            <a href="#empresa">A empresa</a>
+            <a href="#servicos">Soluções</a>
+            <a href="#gestao">Gestão SST</a>
+            <a href="#segmentos">Segmentos</a>
+            <a href="#contato">Contato</a>
+        </nav>
+
+        <a href="#contato" class="btn btn-primary header-cta">
+            Solicitar orçamento <span class="btn-arrow">↗</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Abrir menu" aria-expanded="false">
+            ☰
+        </button>
+
+    </div>
+</header>
+
+<!-- HERO -->
+
+<main>
+<section class="hero" id="inicio">
+
+    <div class="hero-image"></div>
+    <div class="hero-grid"></div>
+
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="hero-kicker">
+                <i></i>
+                MEDICINA E SEGURANÇA DO TRABALHO
+            </div>
+
+            <h1>
+                SEGURANÇA
+                QUE MOVE
+                <span>EMPRESAS.</span>
+            </h1>
+
+            <p class="hero-description">
+                Saúde ocupacional, gestão de riscos e soluções completas
+                em Segurança do Trabalho para empresas que levam
+                pessoas e resultados a sério.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#contato" class="btn btn-primary">
+                    Solicitar orçamento <span class="btn-arrow">↗</span>
+                </a>
+
+                <a href="#servicos" class="btn btn-outline">
+                    Conheça nossas soluções <span class="btn-arrow">↓</span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="container hero-bottom">
+        <div class="hero-location">
+            ENGENHARIA · SAÚDE · PREVENÇÃO
+        </div>
+
+        <a href="#empresa" class="scroll-indicator">
+            EXPLORE O UNIVERSO SST
+            <span></span>
+        </a>
+    </div>
+
+</section>
+
+<!-- INSTITUCIONAL -->
+
+<section class="section intro" id="empresa">
+    <div class="container intro-layout">
+
+        <div class="intro-visual reveal">
+            <img
+                class="intro-photo"
+                src="https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf?auto=format&fit=crop&w=1000&q=85"
+                alt="Profissional realizando atividade técnica em ambiente industrial"
+                loading="lazy">
+
+            <img
+                class="intro-photo-secondary"
+                src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=650&q=85"
+                alt="Inspeção técnica de equipamentos"
+                loading="lazy">
+
+            <div class="intro-index">01 / NOSSA ESSÊNCIA</div>
+        </div>
+
+        <div class="intro-copy reveal delay-1">
+
+            <div class="section-tag">QUEM SOMOS</div>
+
+            <h2 class="section-title">
+                MAIS DO QUE CUMPRIR NORMAS.
+                <span>PROTEGER PESSOAS E NEGÓCIOS.</span>
+            </h2>
+
+            <p class="section-description">
+                Unimos conhecimento técnico, medicina ocupacional e
+                gestão de riscos para ajudar empresas a construir
+                ambientes de trabalho mais seguros e preparados.
+            </p>
+
+            <div class="intro-features">
+
+                <div class="feature">
+                    <span class="feature-mark">✓</span>
+                    <span>Atendimento especializado</span>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-mark">✓</span>
+                    <span>Soluções integradas em SST</span>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-mark">✓</span>
+                    <span>Gestão técnica e documental</span>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-mark">✓</span>
+                    <span>Atuação em diferentes segmentos</span>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FAIXA -->
+
+<div class="marquee" aria-label="Áreas de atuação">
+    <div class="marquee-track">
+        <div class="marquee-item">
+            MEDICINA OCUPACIONAL <span>✳</span>
+            ENGENHARIA DE SEGURANÇA <span>✳</span>
+            GESTÃO DE RISCOS <span>✳</span>
+            PREVENÇÃO <span>✳</span>
+            eSOCIAL SST <span>✳</span>
+        </div>
+        <div class="marquee-item" aria-hidden="true">
+            MEDICINA OCUPACIONAL <span>✳</span>
+            ENGENHARIA DE SEGURANÇA <span>✳</span>
+            GESTÃO DE RISCOS <span>✳</span>
+            PREVENÇÃO <span>✳</span>
+            eSOCIAL SST <span>✳</span>
+        </div>
+    </div>
+</div>
+
+<!-- SERVIÇOS -->
+
+<section class="section services" id="servicos">
+    <div class="container">
+
+        <div class="services-heading reveal">
+            <div>
+                <div class="section-tag">NOSSAS SOLUÇÕES</div>
+                <h2 class="section-title">
+                    ESTRUTURA COMPLETA.
+                    <span>GESTÃO INTELIGENTE.</span>
+                </h2>
+            </div>
+
+            <p class="section-description">
+                Da saúde ocupacional à gestão de riscos:
+                soluções conectadas às necessidades da sua empresa.
+            </p>
+        </div>
+
+        <div class="services-grid">
+
+            <article class="service-card reveal">
+                <img
+                    src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=850&q=85"
+                    alt="Atendimento de saúde ocupacional"
+                    loading="lazy">
+
+                <div class="service-arrow">↗</div>
+
+                <div class="service-card-content">
+                    <div class="service-number">01 / SAÚDE</div>
+                    <h3>Medicina Ocupacional</h3>
+                    <p>
+                        PCMSO, exames admissionais, periódicos,
+                        demissionais, retorno ao trabalho e ASO.
+                    </p>
+                </div>
+            </article>
+
+            <article class="service-card reveal delay-1">
+                <img
+                    src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=850&q=85"
+                    alt="Engenharia e inspeção de segurança"
+                    loading="lazy">
+
+                <div class="service-arrow">↗</div>
+
+                <div class="service-card-content">
+                    <div class="service-number">02 / PREVENÇÃO</div>
+                    <h3>Gestão de Riscos</h3>
+                    <p>
+                        PGR, LTCAT, avaliações ambientais e
+                        identificação de riscos ocupacionais.
+                    </p>
+                </div>
+            </article>
+
+            <article class="service-card reveal delay-2">
+                <img
+                    src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=850&q=85"
+                    alt="Análise e elaboração de documentação técnica"
+                    loading="lazy">
+
+                <div class="service-arrow">↗</div>
+
+                <div class="service-card-content">
+                    <div class="service-number">03 / DOCUMENTAÇÃO</div>
+                    <h3>Documentos e Laudos</h3>
+                    <p>
+                        PPP, AEP, laudos técnicos e documentação
+                        de Segurança e Saúde do Trabalho.
+                    </p>
+                </div>
+            </article>
+
+            <article class="service-card reveal">
+                <img
+                    src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=850&q=85"
+                    alt="Análise digital e gestão de informações"
+                    loading="lazy">
+
+                <div class="service-arrow">↗</div>
+
+                <div class="service-card-content">
+                    <div class="service-number">04 / INTEGRAÇÃO</div>
+                    <h3>eSocial SST</h3>
+                    <p>
+                        Gestão dos eventos S-2210, S-2220 e S-2240
+                        e suporte às obrigações de SST.
+                    </p>
+                </div>
+            </article>
+
+            <article class="service-card reveal delay-1">
+                <img
+                    src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=850&q=85"
+                    alt="Equipe participando de treinamento corporativo"
+                    loading="lazy">
+
+                <div class="service-arrow">↗</div>
+
+                <div class="service-card-content">
+                    <div class="service-number">05 / CAPACITAÇÃO</div>
+                    <h3>Treinamentos</h3>
+                    <p>
+                        Capacitações, orientações e treinamentos
+                        voltados à segurança no ambiente de trabalho.
+                    </p>
+                </div>
+            </article>
+
+            <article class="service-card reveal delay-2">
+                <img
+                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=850&q=85"
+                    alt="Equipe profissional em ambiente corporativo"
+                    loading="lazy">
+
+                <div class="service-arrow">↗</div>
+
+                <div class="service-card-content">
+                    <div class="service-number">06 / BEM-ESTAR</div>
+                    <h3>Riscos Psicossociais</h3>
+                    <p>
+                        Avaliação e gerenciamento dos fatores de
+                        riscos psicossociais relacionados ao trabalho.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- TECNOLOGIA -->
+
+<section class="section technology" id="gestao">
+    <div class="container tech-layout">
+
+        <div class="tech-copy reveal">
+
+            <div class="section-tag">INTELIGÊNCIA EM SST</div>
+
+            <h2 class="section-title">
+                MAIS CONTROLE.
+                MAIS PREVENÇÃO.
+                <span>MAIS SEGURANÇA.</span>
+            </h2>
+
+            <p class="section-description">
+                Uma gestão eficiente exige integração entre
+                informações, documentos, exames e obrigações legais.
+                Trabalhamos para conectar essas etapas e facilitar
+                o acompanhamento das demandas de SST da sua empresa.
+            </p>
+
+            <div class="tech-points">
+
+                <div class="tech-point">
+                    <div class="tech-point-icon">⌘</div>
+                    <div>
+                        <strong>Gestão integrada</strong>
+                        <small>Informações técnicas e documentais conectadas.</small>
+                    </div>
+                </div>
+
+                <div class="tech-point">
+                    <div class="tech-point-icon">⌖</div>
+                    <div>
+                        <strong>Acompanhamento ocupacional</strong>
+                        <small>Organização das demandas de saúde do trabalhador.</small>
+                    </div>
+                </div>
+
+                <div class="tech-point">
+                    <div class="tech-point-icon">↗</div>
+                    <div>
+                        <strong>Conformidade e obrigações</strong>
+                        <small>Suporte técnico para os processos de SST.</small>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- PAINEL ILUSTRATIVO: NÃO REPRESENTA DADOS REAIS -->
+
+        <div class="dashboard reveal delay-1">
+
+            <div class="dashboard-top">
+                <div class="dashboard-label">SST / MANAGEMENT SYSTEM</div>
+                <div class="dashboard-status">INTERFACE ILUSTRATIVA</div>
+            </div>
+
+            <div class="dashboard-body">
+
+                <div class="dash-card">
+                    <small>Gestão documental</small>
+                    <strong>Documentos</strong>
+                    <p>Organização técnica</p>
+                    <div class="dash-line"><span style="width:85%"></span></div>
+                </div>
+
+                <div class="dash-card">
+                    <small>Saúde ocupacional</small>
+                    <strong>Exames</strong>
+                    <p>Acompanhamento</p>
+                    <div class="dash-line"><span style="width:70%"></span></div>
+                </div>
+
+                <div class="dash-card wide">
+                    <small>Visão integrada de processos</small>
+                    <div class="dash-chart">
+                        <span style="height:35%"></span>
+                        <span style="height:52%"></span>
+                        <span style="height:43%"></span>
+                        <span style="height:72%"></span>
+                        <span style="height:57%"></span>
+                        <span style="height:88%"></span>
+                        <span style="height:67%"></span>
+                        <span style="height:95%"></span>
+                        <span style="height:76%"></span>
+                        <span style="height:100%"></span>
+                        <span style="height:83%"></span>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <small>Gestão de riscos</small>
+                    <strong>PGR</strong>
+                    <p>Identificação e controle</p>
+                </div>
+
+                <div class="dash-card">
+                    <small>Integração</small>
+                    <strong>eSocial</strong>
+                    <p>Eventos de SST</p>
+                </div>
+
+            </div>
+
+            <p class="dashboard-note">
+                Representação visual conceitual de processos de gestão.
+                Os elementos gráficos não correspondem a indicadores,
+                estatísticas ou resultados reais da empresa.
+            </p>
+
+        </div>
+    </div>
+</section>
+
+<!-- HUMANO -->
+
+<section class="section human">
+    <div class="container human-layout">
+
+        <div class="human-images reveal">
+
+            <img
+                src="https://images.unsplash.com/photo-1581093458791-9d42e3c7c9a1?auto=format&fit=crop&w=850&q=85"
+                alt="Profissional técnico em atividade de campo"
+                loading="lazy">
+
+            <img
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=650&q=85"
+                alt="Profissional em ambiente corporativo"
+                loading="lazy">
+
+        </div>
+
+        <div class="human-copy reveal delay-1">
+
+            <div class="section-tag">O LADO HUMANO DA PREVENÇÃO</div>
+
+            <h2 class="section-title">
+                POR TRÁS DE CADA EMPRESA,
+                <span>EXISTEM PESSOAS.</span>
+            </h2>
+
+            <p class="section-description">
+                A segurança do trabalho vai além de documentos,
+                procedimentos e exigências legais. Ela está presente
+                nas pessoas que trabalham, nas decisões do dia a dia
+                e no cuidado com cada ambiente.
+            </p>
+
+            <div class="human-highlight">
+                Segurança do trabalho também é cuidado com quem
+                faz tudo acontecer.
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SEGMENTOS -->
+
+<section class="section segments" id="segmentos">
+    <div class="container">
+
+        <div class="segments-heading reveal">
+            <div class="section-tag">ONDE ATUAMOS</div>
+
+            <h2 class="section-title">
+                DIFERENTES OPERAÇÕES.
+                <span>UM MESMO COMPROMISSO.</span>
+            </h2>
+
+            <p class="section-description" style="margin-top:20px;max-width:530px">
+                Soluções de Saúde e Segurança do Trabalho adaptadas
+                às características e necessidades de cada atividade.
+            </p>
+        </div>
+
+        <div class="segments-grid">
+
+            <article class="segment-card reveal">
+                <img
+                    src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1100&q=85"
+                    alt="Instalação industrial"
+                    loading="lazy">
+                <h3>Indústrias</h3>
+            </article>
+
+            <article class="segment-card reveal delay-1">
+                <img
+                    src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=750&q=85"
+                    alt="Construção civil"
+                    loading="lazy">
+                <h3>Construção civil</h3>
+            </article>
+
+            <article class="segment-card reveal delay-2">
+                <img
+                    src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=750&q=85"
+                    alt="Centro logístico"
+                    loading="lazy">
+                <h3>Logística e transporte</h3>
+            </article>
+
+            <article class="segment-card reveal">
+                <img
+                    src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85"
+                    alt="Ambiente corporativo"
+                    loading="lazy">
+                <h3>Escritórios e empresas corporativas</h3>
+            </article>
+
+            <article class="segment-card reveal delay-1">
+                <img
+                    src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=750&q=85"
+                    alt="Ambiente comercial"
+                    loading="lazy">
+                <h3>Comércio e serviços</h3>
+            </article>
+
+            <article class="segment-card reveal delay-2">
+                <img
+                    src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=750&q=85"
+                    alt="Espaço de trabalho empresarial"
+                    loading="lazy">
+                <h3>Outros segmentos</h3>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- GALERIA -->
+
+<section class="section gallery">
+    <div class="container">
+
+        <div class="gallery-heading reveal">
+            <div>
+                <div class="section-tag">NOSSO UNIVERSO</div>
+                <h2 class="section-title">
+                    CONHECIMENTO TÉCNICO.
+                    <span>ATUAÇÃO NA PRÁTICA.</span>
+                </h2>
+            </div>
+
+            <p class="section-description" style="max-width:300px">
+                Da avaliação técnica ao acompanhamento das atividades:
+                diferentes frentes que compõem a Segurança do Trabalho.
+            </p>
+        </div>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item reveal">
+                <img
+                    src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=85"
+                    alt="Atividade técnica industrial"
+                    loading="lazy">
+            </div>
+
+            <div class="gallery-item reveal delay-1">
+                <img
+                    src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=700&q=85"
+                    alt="Profissional realizando atividade técnica"
+                    loading="lazy">
+            </div>
+
+            <div class="gallery-item reveal delay-2">
+                <img
+                    src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=750&q=85"
+                    alt="Análise profissional em ambiente de trabalho"
+                    loading="lazy">
+            </div>
+
+            <div class="gallery-item reveal">
+                <img
+                    src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1100&q=85"
+                    alt="Equipe em reunião e treinamento"
+                    loading="lazy">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA FINAL -->
+
+<section class="final-cta" id="contato">
+    <div class="final-cta-bg"></div>
+
+    <div class="container">
+        <div class="cta-content reveal">
+
+            <div class="section-tag">VAMOS CONVERSAR?</div>
+
+            <h2 class="section-title">
+                SUA EMPRESA MAIS SEGURA
+                <span>COMEÇA AQUI.</span>
+            </h2>
+
+            <p>
+                Conte com soluções completas em Saúde e Segurança
+                do Trabalho. Vamos entender as necessidades da sua
+                operação e encontrar o melhor caminho.
+            </p>
+
+            <a href="#" class="btn btn-primary whatsapp-link">
+                Fale com um especialista
+                <span class="btn-arrow">↗</span>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-about">
+
+                <a href="#inicio" class="logo">
+                    <div class="logo-symbol"><span>S</span></div>
+
+                    <div class="logo-text">
+                        SUA MARCA
+                        <small>SAÚDE & SEGURANÇA</small>
+                    </div>
+                </a>
+
+                <p>
+                    Soluções em Medicina Ocupacional e Segurança
+                    do Trabalho. Conhecimento técnico, gestão
+                    e valorização da vida.
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+                <h4>Navegação</h4>
+                <a href="#inicio">Início</a>
+                <a href="#empresa">A empresa</a>
+                <a href="#servicos">Soluções</a>
+                <a href="#gestao">Gestão SST</a>
+                <a href="#segmentos">Segmentos</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Serviços</h4>
+                <a href="#servicos">Medicina ocupacional</a>
+                <a href="#servicos">Gestão de riscos</a>
+                <a href="#servicos">Documentos e laudos</a>
+                <a href="#servicos">eSocial SST</a>
+                <a href="#servicos">Treinamentos</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Contato</h4>
+                <a href="#" class="whatsapp-link">WhatsApp: configurar</a>
+                <a href="mailto:SEUEMAIL@EMPRESA.COM" class="email-link">
+                    E-mail: configurar
+                </a>
+                <p class="phone-text">Telefone: configurar</p>
+                <p class="address-text">Endereço: configurar</p>
+                <a href="#" class="instagram-link" target="_blank" rel="noopener">
+                    Instagram
+                </a>
+                <a href="#" class="linkedin-link" target="_blank" rel="noopener">
+                    LinkedIn
+                </a>
+                <a href="#" class="privacy-link">Política de privacidade</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>
+                © <span id="currentYear"></span>
+                <span class="company-name">SUA MARCA</span>.
+                Todos os direitos reservados.
+            </span>
+
+            <span>TECNOLOGIA · CONHECIMENTO · SEGURANÇA</span>
+        </div>
+
+    </div>
+</footer>
+
+<!-- BOTÃO FLUTUANTE WHATSAPP -->
+
+<a href="#" class="whatsapp-float whatsapp-link"
+   aria-label="Fale conosco pelo WhatsApp">
+
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 .5A15.4 15.4 0 0 0 2.7 23.7L.5 31.5l8-2.1A15.5 15.5 0 1 0 16 .5zm0 28.1c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.7 1.2 1.2-4.6-.3-.5a12.7 12.7 0 1 1 11 6.2zm7-9.5c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.1 0 1.8 1.4 3.5 1.6 3.8.2.3 2.7 4.1 6.5 5.7.9.4 1.6.6 2.2.7.9.3 1.8.2 2.5.1.8-.1 2.2-.9 2.5-1.7.3-.9.3-1.6.2-1.7-.1-.2-.4-.3-.8-.5z"/>
+    </svg>
+
+</a>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÕES PRINCIPAIS
+   EDITE AQUI OS DADOS DA SUA EMPRESA
+========================================================= */
+
+const CONFIG = {
+
+    // Nome comercial
+    empresa: "SUA MARCA",
+
+    // WhatsApp: DDI + DDD + número, somente números.
+    // Exemplo: 5511999999999
+    whatsapp: "",
+
+    // E-mail comercial
+    email: "SEUEMAIL@EMPRESA.COM",
+
+    // Telefone comercial
+    telefone: "CONFIGURE SEU TELEFONE",
+
+    // Endereço completo
+    endereco: "CONFIGURE SEU ENDEREÇO",
+
+    // Instagram
+    instagram: "",
+
+    // LinkedIn
+    linkedin: "",
+
+    // Política de privacidade
+    privacidade: "",
+
+    // Mensagem inicial do WhatsApp
+    mensagem: "Olá! Gostaria de conhecer as soluções de Medicina e Segurança do Trabalho."
+};
+
+
+/* =========================================================
+   APLICAÇÃO DOS DADOS DA EMPRESA
+========================================================= */
+
+document.querySelectorAll(".company-name").forEach(el => {
+    el.textContent = CONFIG.empresa;
+});
+
+document.querySelectorAll(".logo-text").forEach(el => {
+    const small = el.querySelector("small");
+    el.childNodes[0].textContent = CONFIG.empresa.toUpperCase() + " ";
+    if (small) small.textContent = "SAÚDE & SEGURANÇA";
+});
+
+document.querySelectorAll(".email-link").forEach(el => {
+    el.href = "mailto:" + CONFIG.email;
+    el.textContent = CONFIG.email;
+});
+
+document.querySelectorAll(".phone-text").forEach(el => {
+    el.textContent = "Telefone: " + CONFIG.telefone;
+});
+
+document.querySelectorAll(".address-text").forEach(el => {
+    el.textContent = "Endereço: " + CONFIG.endereco;
+});
+
+document.querySelectorAll(".instagram-link").forEach(el => {
+    if (CONFIG.instagram) {
+        el.href = CONFIG.instagram;
+    } else {
+        el.hidden = true;
+    }
+});
+
+document.querySelectorAll(".linkedin-link").forEach(el => {
+    if (CONFIG.linkedin) {
+        el.href = CONFIG.linkedin;
+    } else {
+        el.hidden = true;
+    }
+});
+
+document.querySelectorAll(".privacy-link").forEach(el => {
+    if (CONFIG.privacidade) {
+        el.href = CONFIG.privacidade;
+    } else {
+        el.hidden = true;
+    }
+});
+
+
+/* =========================================================
+   WHATSAPP
+========================================================= */
+
+const whatsappLinks = document.querySelectorAll(".whatsapp-link");
+
+whatsappLinks.forEach(link => {
+
+    if (CONFIG.whatsapp) {
+
+        const numero = CONFIG.whatsapp.replace(/\D/g, "");
+
+        const url = "https://wa.me/" + numero +
+            "?text=" + encodeURIComponent(CONFIG.mensagem);
+
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+    } else {
+
+        link.href = "#contato";
+
+        link.addEventListener("click", function(event) {
+            event.preventDefault();
+            alert("Configure o número do WhatsApp no bloco CONFIG no final do arquivo HTML.");
+        });
+
+    }
+
+});
+
+
+/* =========================================================
+   MENU MOBILE
+========================================================= */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+function closeMenu() {
+    navLinks.classList.remove("active");
+    document.body.classList.remove("menu-open");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir menu");
+}
+
+menuToggle.addEventListener("click", () => {
+
+    const isOpen = navLinks.classList.toggle("active");
+
+    document.body.classList.toggle("menu-open", isOpen);
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Fechar menu" : "Abrir menu"
+    );
+
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
+});
+
+
+/* =========================================================
+   HEADER DINÂMICO E PROGRESSO DA PÁGINA
+========================================================= */
+
+const header = document.getElementById("header");
+const progressBar = document.getElementById("progressBar");
+
+function updateScroll() {
+
+    const scrollTop = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight -
+                      window.innerHeight;
+
+    header.classList.toggle("scrolled", scrollTop > 40);
+
+    const progress = maxScroll > 0
+        ? (scrollTop / maxScroll) * 100
+        : 0;
+
+    progressBar.style.width = progress + "%";
+}
+
+window.addEventListener("scroll", updateScroll, { passive: true });
+
+updateScroll();
+
+
+/* =========================================================
+   ANIMAÇÕES DE ENTRADA NA ROLAGEM
+========================================================= */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver((entries, obs) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                obs.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+    });
+
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+        element.classList.add("visible");
+    });
+
+}
+
+
+/* =========================================================
+   PARALLAX SUAVE NO HERO
+========================================================= */
+
+const heroImage = document.querySelector(".hero-image");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (!reducedMotion && window.matchMedia("(min-width: 801px)").matches) {
+
+    window.addEventListener("scroll", () => {
+
+        const scroll = window.scrollY;
+
+        if (scroll < window.innerHeight) {
+            heroImage.style.transform =
+                "scale(1) translateY(" + (scroll * 0.16) + "px)";
+        }
+
+    }, { passive: true });
+
+}
+
+
+/* =========================================================
+   ANO AUTOMÁTICO NO RODAPÉ
+========================================================= */
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+
+/* =========================================================
+   PROTEÇÃO DE LINKS AINDA NÃO CONFIGURADOS
+========================================================= */
+
+document.querySelectorAll('a[href="#"]').forEach(link => {
+
+    if (
+        !link.classList.contains("whatsapp-link") &&
+        !link.classList.contains("instagram-link") &&
+        !link.classList.contains("linkedin-link") &&
+        !link.classList.contains("privacy-link")
+    ) {
+        link.addEventListener("click", event => {
+            event.preventDefault();
+        });
+    }
+
+});
+
+</script>
+
+</body>
+</html>
